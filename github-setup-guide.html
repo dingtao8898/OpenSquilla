@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>麦子帮你连接 GitHub · 图文教程</title>
+<style>
+:root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --green: #3fb950; --blue: #58a6ff; --purple: #bc8cff; --orange: #f0883e; --red: #f85149; --yellow: #d29922; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
+h1 { text-align: center; font-size: 2em; margin-bottom: 8px; background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.subtitle { text-align: center; color: #8b949e; margin-bottom: 40px; font-size: 0.95em; }
+.step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 24px; position: relative; }
+.step::before { content: attr(data-step); position: absolute; top: -14px; left: 20px; background: var(--blue); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.step h2 { margin-top: 8px; margin-bottom: 16px; font-size: 1.25em; }
+.step.green { border-left: 3px solid var(--green); }
+.step.blue { border-left: 3px solid var(--blue); }
+.step.orange { border-left: 3px solid var(--orange); }
+code { background: #0d1117; border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; font-size: 0.9em; color: var(--blue); }
+.cmd-box { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin: 16px 0; font-family: "Cascadia Code", "Fira Code", monospace; font-size: 0.95em; color: var(--green); overflow-x: auto; position: relative; }
+.cmd-box .prompt { color: #8b949e; }
+.cmd-box .copy-btn { position: absolute; top: 8px; right: 8px; background: var(--border); border: none; color: var(--text); padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: background 0.2s; }
+.cmd-box .copy-btn:hover { background: #484f58; }
+.screenshot-box { background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 24px; margin: 16px 0; text-align: center; }
+.img-placeholder { display: inline-block; background: var(--border); border-radius: 8px; color: #8b949e; padding: 40px 60px; font-size: 14px; }
+.tip { background: rgba(88, 166, 255, 0.08); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 8px; padding: 14px 18px; margin: 16px 0; font-size: 0.92em; }
+.tip .label { color: var(--blue); font-weight: 600; margin-right: 6px; }
+.arrow { text-align: center; font-size: 24px; color: var(--border); margin: 8px 0; }
+.check-list { list-style: none; padding: 0; }
+.check-list li { padding: 8px 0 8px 32px; position: relative; font-size: 0.95em; }
+.check-list li::before { content: "⬚"; position: absolute; left: 0; color: var(--border); font-size: 18px; }
+.check-list li.done::before { content: "✅"; }
+.footer { text-align: center; color: #8b949e; margin-top: 32px; font-size: 0.9em; }
+.tag { display: inline-block; background: var(--border); border-radius: 20px; padding: 2px 10px; font-size: 0.8em; margin-left: 8px; color: #8b949e; vertical-align: middle; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; font-size: 0.92em; }
+th { background: var(--bg); color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🦐 麦子帮你连 GitHub</h1>
+<p class="subtitle">用户名 <strong>dingtao8898</strong> — 三步搞定，图文指引</p>
+
+<!-- STEP 1 -->
+<div class="step green" data-step="1">
+<h2>🎉 SSH 密钥已自动生成</h2>
+<p>麦子已经在你的电脑里准备好了密钥！公钥已经提取出来了 🦐</p>
+
+<div class="tip"><span class="label">✅</span> 密钥类型：ed25519 · 状态：已就绪</div>
+
+<div class="cmd-box" id="pubkey" style="background:#0d1117; border:1px solid var(--border); border-radius:8px; padding:16px 20px; margin:16px 0; font-family:monospace; font-size:14px; color:var(--blue); word-break:break-all; line-height:1.5; user-select:all;">
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPmJesleTndCRtMm6qGVqgRaDQT7wJ54kbiO8OOWYB2V sanshou@opensquilla
+<div class="copy-btn" onclick="navigator.clipboard.writeText(this.previousSibling.textContent).then(()=>this.textContent='✓');this.style.opacity=1">点击复制</div>
+</div>
+
+<div class="tip"><span class="label">📋 操作步骤：</span></div>
+<p>请从上面的代码框中<span style="color:var(--yellow)">选中那一整行</span>（以 <code>ssh-ed25519</code> 开头的那串），然后到第二步添加到 GitHub。</p>
+</div>
+
+<!-- STEP 2 -->
+<div class="step blue" data-step="2">
+<h2>把公钥添加到 GitHub 📋</h2>
+<p>打开 GitHub 的设置页面，把我们刚才生成的公钥粘贴进去。</p>
+
+<div class="screenshot-box">
+<p style="font-size:0.95em; color:#8b949e; margin-bottom:12px;">按以下路径操作：</p>
+<table style="max-width:400px; margin:0 auto;">
+<tr><td style="white-space:nowrap;">① 登录</td><td><a href="https://github.com/login" style="color:var(--blue)">github.com/login</a></td></tr>
+<tr><td style="white-space:nowrap;">② 头像设置</td><td>右上角头像 → <strong>Settings</strong></td></tr>
+<tr><td style="white-space:nowrap;">③ SSH 页面</td><td>左侧菜单 <strong>Access → SSH and GPG keys</strong></td></tr>
+<tr><td style="white-space:nowrap;">④ 添加</td><td>点绿色按钮 <strong>New SSH key</strong></td></tr>
+<tr><td style="white-space:nowrap;">⑤ 粘贴</td><td>Title 填 <code>opensquilla</code>，Key 粘贴公钥</td></tr>
+<tr><td style="white-space:nowrap;">⑥ 保存</td><td>点 <strong>Add SSH key</strong></td></tr>
+</table>
+</div>
+
+<div class="tip"><span class="label">✅ 确认方式：</span>添加成功页面上会出现一行 <code>dingtao8898/opensquilla</code> 的记录，表示添加完毕！</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step orange" data-step="3">
+<h2>创建/找到 GitHub 仓库 📦</h2>
+<p>现在我们来确定要把代码推送到哪个仓库。你有两个选择：</p>
+
+<h3 style="margin-top:20px; font-size:1.05em;">方案 A：创建新仓库（推荐 ✨）</h3>
+<ol style="padding-left:20px; margin:12px 0;">
+<li>打开 <a href="https://github.com/new" style="color:var(--blue)">github.com/new</a></li>
+<li>Repository name 填你想取的名字，比如 <code>my-project</code></li>
+<li>Description 随便填（可选）</li>
+<li><strong>取消勾选</strong> Initialize this repository with a README（我们稍后手动初始化）</li>
+<li>点击 <strong>Create repository</strong></li>
+</ol>
+
+<p>创建完成后你会得到一个地址：</p>
+<div class="cmd-box">
+git@github.com:dingtao8898/你取的名字.git
+</div>
+
+<h3 style="margin-top:24px; font-size:1.05em;">方案 B：使用已有仓库</h3>
+<ol style="padding-left:20px; margin:12px 0;">
+<li>打开 <a href="https://github.com/dingtao8898" style="color:var(--blue)">github.com/dingtao8898</a></li>
+<li>看到你已有的仓库列表</li>
+<li>找一个要连接的仓库，进入它</li>
+<li>复制绿色的 <strong>Code</strong> 按钮下的 SSH 地址</li>
+</ol>
+
+<div class="tip"><span class="label">🎯 麦子需要你告诉我：</span>你用方案 A 新建了仓库还是方案 B 选了已有仓库？把仓库地址给我就行（格式：`dingtao8898/repo-name`）。</div>
+</div>
+
+<!-- COMPLETION -->
+<div class="step green" data-step="终" style="border-left-color:var(--green);">
+<h2>下一步：我来帮你连好 🔗</h2>
+<p>等你完成了前三步，回复麦子以下信息，剩下的交给我：</p>
+<ul class="check-list" style="margin-top:12px;">
+<li class="done">SSH 密钥已生成 ✅</li>
+<li>公钥已添加到 GitHub ✅</li>
+<li>仓库地址：_______________________（你来填）</li>
+</ul>
+
+<div class="tip" style="margin-top:16px;"><span class="label">🤖 麦子会自动完成：</span></div>
+<ul style="padding-left:20px; margin-top:8px;">
+<li>在当前目录初始化 Git 仓库</li>
+<li>配置你的用户名和邮箱</li>
+<li>连接到你的 GitHub 仓库</li>
+<li>推送第一个提交</li>
+<li>后续随时帮你 push / pull / commit</li>
+</ul>
+</div>
+
+<div class="footer">
+由麦子 🦐 制作 · 遇到问题随时问我
+</div>
+
+</div>
+</body>
+</html>

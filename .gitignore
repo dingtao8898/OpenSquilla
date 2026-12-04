@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp scripts used during setup
+gen-key.ps1
+gen-key.bat
+.github-setup-guide.html
